@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>SHPALA STORE · Новая вещь</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="telegram-app.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="telegram-app.js" defer></script>
+</head>
+<body class="app-body">
+  <main class="app-shell">
+    <div class="app-brand">
+      <img src="assets/favicon.png" alt="" width="32" height="32">
+      <span class="wordmark">SHPALA STORE</span>
+    </div>
+
+    <header class="app-header">
+      <h1>Новая вещь</h1>
+      <p id="app-entry">Укажи данные для карточки на витрине.</p>
+    </header>
+
+    <form class="app-form" id="card-form">
+      <label>Название <input name="name" maxlength="100" required placeholder="Например, футболка Levi’s" autocomplete="off"></label>
+      <div class="app-fields">
+        <label>Категория
+          <select name="category">
+            <option>Верх</option><option>Низ</option><option>Аксессуары</option><option>Другое</option>
+          </select>
+        </label>
+        <label>Размер <input name="size" maxlength="80" placeholder="M или 44–46" autocomplete="off"></label>
+      </div>
+      <label>Состояние <input name="condition" maxlength="80" placeholder="Например, отличное" autocomplete="off"></label>
+      <details class="app-extra">
+        <summary>Цена и ссылка на пост</summary>
+        <label>Подтверждённая цена <input name="price" maxlength="35" placeholder="Уточнить цену" autocomplete="off"></label>
+        <label>Пост в канале <input name="post" type="url" maxlength="180" placeholder="https://t.me/shpalastorebrands/123" autocomplete="off"></label>
+      </details>
+      <button class="button button--accent" type="submit">Посмотреть карточку <span class="arrow" aria-hidden="true"></span></button>
+    </form>
+    <p id="app-status" class="app-status" role="status"></p>
+  </main>
+
+  <dialog class="photo-dialog app-preview" id="app-preview" aria-labelledby="preview-title">
+    <h2 id="preview-title">Проверь карточку</h2>
+    <div class="app-product">
+      <h3></h3>
+      <dl></dl>
+      <p class="app-source">Фото прикрепится из чата с ботом.</p>
+    </div>
+    <p class="app-status" id="publish-status" role="status"></p>
+    <div class="app-preview-actions">
+      <form method="dialog">
+        <button class="button button--outline" autofocus>Вернуться к полям</button>
+      </form>
+      <button class="button button--accent" id="publish" type="button">Опубликовать</button>
+    </div>
+  </dialog>
+</body>
+</html>

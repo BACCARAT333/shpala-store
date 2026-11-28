@@ -454,6 +454,8 @@ button:disabled { cursor: default; opacity: .52; }
 }
 
 .product-meta span { padding: 2px 7px; border: 1px solid var(--line); }
+.product-meta .stock { border-color: #706b56; color: var(--milk); }
+.product-meta .stock[data-stock="sold"] { color: var(--muted); }
 .product-meta:empty { display: none; }
 
 .product-price {

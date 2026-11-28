@@ -48,6 +48,12 @@
         <label>Размер <input name="size" maxlength="80"></label>
         <label>Состояние <input name="condition" maxlength="80"></label>
         <label>Подтверждённая цена <input name="price" maxlength="35" placeholder="Уточнить цену"></label>
+        <label>Наличие
+          <select name="availability">
+            <option value="">Уточнить</option><option value="available">В наличии</option>
+            <option value="reserved">Бронь</option><option value="sold">Продано</option>
+          </select>
+        </label>
       </div>
       <label>Публикация в канале <span class="editor-optional">Необязательно</span>
         <input name="post" type="url" placeholder="https://t.me/shpalastorebrands/123">

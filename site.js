@@ -4,6 +4,7 @@ const template = document.querySelector("#product-template");
 const collage = document.querySelector("#collage");
 const gallery = document.querySelector("#photo-dialog");
 const visibleProducts = products.filter((item) => !item.hidden);
+const availabilityLabels = { available: "В наличии", reserved: "Бронь", sold: "Продано" };
 
 for (const item of visibleProducts) {
   const card = template.content.cloneNode(true);
@@ -34,16 +35,28 @@ for (const item of visibleProducts) {
     tag.textContent = `${label}: ${value}`;
     meta.append(tag);
   }
+  if (Object.hasOwn(availabilityLabels, item.availability)) {
+    const stock = document.createElement("span");
+    stock.className = "stock";
+    stock.dataset.stock = item.availability;
+    stock.textContent = availabilityLabels[item.availability];
+    meta.prepend(stock);
+  }
+  const sold = item.availability === "sold";
   card.querySelector(".product-price").textContent = item.price || "Уточнить цену";
+  card.querySelector(".product-price").hidden = sold && !item.price;
   publication.hidden = !item.post;
   if (item.post) publication.href = item.post;
   publication.setAttribute("aria-label", `Смотреть публикацию — ${item.name}`);
-  const question = `есть ли в наличии «${item.name}»${item.price ? "" : " и сколько стоит эта вещь"}`;
+  const question = sold ? `есть ли что-нибудь похожее на «${item.name}»` :
+    `есть ли в наличии «${item.name}»${item.price ? "" : " и сколько стоит эта вещь"}`;
   const message = new URLSearchParams({
     text: `Здравствуйте! Подскажите, пожалуйста, ${question}?${item.post ? ` ${item.post}` : ""}`,
   });
   contact.href = `${seller}?${message}`;
-  contact.setAttribute("aria-label", `Уточнить наличие — ${item.name}`);
+  const contactLabel = sold ? "Спросить о похожем" : "Уточнить наличие";
+  contact.firstElementChild.textContent = contactLabel;
+  contact.setAttribute("aria-label", `${contactLabel} — ${item.name}`);
   catalogue.append(card);
 }
 

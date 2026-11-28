@@ -9,7 +9,7 @@ const save = form.querySelector("[type=submit]");
 const cancel = document.querySelector("#cancel");
 const add = document.querySelector("#add");
 const preview = dialog.querySelector(".editor-preview");
-const fields = ["name", "category", "size", "condition", "price", "post"];
+const fields = ["name", "category", "size", "condition", "price", "post", "availability"];
 let items = products.slice();
 let editing = -1;
 let previewUrl;

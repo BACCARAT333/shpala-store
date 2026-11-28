@@ -1,0 +1,55 @@
+.app-body {
+  display: block;
+  min-height: 100dvh;
+  height: auto;
+  padding: max(15px, env(safe-area-inset-top)) max(15px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(15px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 86% 3%, #323327, transparent 58%), var(--background);
+}
+
+.app-shell { width: min(100%, 520px); margin: 0 auto; }
+.app-brand { display: flex; align-items: center; gap: 8px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.app-brand img { border: 1px solid var(--line); border-radius: 5px; }
+.app-brand .wordmark { font-size: 1.25rem; }
+.app-header { padding-block: 21px 16px; }
+.app-header h1 { font: 800 clamp(3.15rem, 13vw, 4.7rem)/.88 var(--display); text-transform: uppercase; }
+.app-header p, .app-status, .app-source { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+
+.app-form {
+  display: grid;
+  gap: 14px;
+  padding: clamp(12px, 4vw, 22px);
+  border: 1px solid #4d4c42;
+  border-radius: 9px;
+  background: #22221f;
+}
+.app-form label { display: grid; gap: 6px; min-width: 0; font-size: .875rem; font-weight: 600; }
+.app-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.app-form input, .app-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 10px;
+  border: 1px solid #646256;
+  border-radius: 4px;
+  background: #1a1a19;
+  color: var(--milk);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.app-form input::placeholder { color: #a5a294; }
+.app-extra { padding-block: 3px; }
+.app-extra summary { cursor: pointer; min-height: 44px; padding-block: 10px; color: var(--muted); font-size: .875rem; }
+.app-extra label + label { margin-top: 10px; }
+.app-form .button { width: 100%; }
+.app-preview { width: min(94vw, 450px); padding: 18px; }
+.app-preview h2 { font-size: 1.2rem; }
+.app-product { margin-block: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 6px; }
+.app-product h3 { overflow-wrap: anywhere; font-size: 1.125rem; }
+.app-product dl { margin-block: 8px 0; }
+.app-product dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; padding-block: 3px; font-size: .875rem; }
+.app-product dt { color: var(--muted); }
+.app-product dd { margin: 0; overflow-wrap: anywhere; }
+.app-source { margin-top: 10px; }
+.app-preview-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 12px; }
