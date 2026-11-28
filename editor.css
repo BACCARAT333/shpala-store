@@ -43,6 +43,9 @@
 .editor-checks input { width: 17px; height: 17px; accent-color: var(--accent); }
 .editor-error { color: #ffc4aa; }
 .editor-error:empty { display: none; }
+.editor-optional { color: var(--muted); font-size: .8125rem; }
+.editor-preview { height: 124px; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; }
+.editor-preview img { height: 100%; max-height: 100%; background: var(--background); }
 
 @media (min-width: 460px) {
   .editor-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -8,9 +8,11 @@ const error = document.querySelector("#item-error");
 const save = form.querySelector("[type=submit]");
 const cancel = document.querySelector("#cancel");
 const add = document.querySelector("#add");
+const preview = dialog.querySelector(".editor-preview");
 const fields = ["name", "category", "size", "condition", "price", "post"];
 let items = products.slice();
 let editing = -1;
+let previewUrl;
 
 try {
   const draft = JSON.parse(localStorage.getItem(draftKey));
@@ -74,14 +76,30 @@ function openItem(index) {
   form.reset();
   error.textContent = "";
   document.querySelector("#item-title").textContent = item.name || "Новая вещь";
+  save.textContent = item.name ? "Сохранить вещь" : "Добавить в подборку";
   for (const field of fields) {
     form.elements[field].value = item[field] || (field === "category" ? "Верх" : "");
   }
   form.elements.photo.required = !item.photo;
   form.elements.collage.checked = Boolean(item.collage);
   form.elements.hidden.checked = Boolean(item.hidden);
+  showPreview(item.photo);
   dialog.showModal();
 }
+
+function showPreview(url) {
+  preview.hidden = !url;
+  const image = preview.querySelector("img");
+  if (url) image.src = url;
+  else image.removeAttribute("src");
+}
+
+form.elements.photo.addEventListener("change", () => {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  const file = form.elements.photo.files[0];
+  previewUrl = file ? URL.createObjectURL(file) : undefined;
+  showPreview(previewUrl || items[editing]?.photo);
+});
 
 async function compressPhoto(file) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15 * 1024 * 1024) {
@@ -115,15 +133,16 @@ form.addEventListener("submit", async (event) => {
   error.textContent = "";
   const item = Object.fromEntries(fields.map((field) => [field, form.elements[field].value.trim()]));
   const post = item.post.match(/^https:\/\/t\.me\/(?:s\/)?shpalastorebrands\/([1-9]\d*)\/?(?:[?#].*)?$/i);
-  if (!item.name || !post) {
-    error.textContent = "Введи название и ссылку на конкретный пост канала @shpalastorebrands.";
+  if (!item.name || (item.post && !post)) {
+    error.textContent = "Укажи название, а если добавляешь ссылку, выбери конкретный пост канала @shpalastorebrands.";
     return;
   }
-  item.post = `https://t.me/shpalastorebrands/${post[1]}`;
+  item.post = post ? `https://t.me/shpalastorebrands/${post[1]}` : "";
   item.collage = form.elements.collage.checked;
   item.hidden = form.elements.hidden.checked;
 
   const previous = items[editing];
+  if (previous?.botKey) item.botKey = previous.botKey;
   const file = form.elements.photo.files[0];
   item.photo = previous?.photo;
   if (!file && previous?.photoBackground) item.photoBackground = previous.photoBackground;
@@ -146,6 +165,11 @@ add.addEventListener("click", () => openItem(-1));
 cancel.addEventListener("click", () => dialog.close());
 dialog.addEventListener("cancel", (event) => {
   if (save.disabled) event.preventDefault();
+});
+dialog.addEventListener("close", () => {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = undefined;
+  showPreview();
 });
 
 document.querySelector("#reset").addEventListener("click", () => {

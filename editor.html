@@ -21,7 +21,7 @@
 
   <main class="shell section editor">
     <h1>Редактор подборки</h1>
-    <p class="editor-tip">Собери подборку здесь, затем скачай один файл и загрузи его в репозиторий с правом записи.</p>
+    <p class="editor-tip">Чтобы добавить новую вещь, достаточно названия и фото. Размер, состояние, цену и ссылку на пост можно заполнить позже.</p>
     <div class="actions editor-actions">
       <button class="button button--accent" id="add" type="button">Добавить вещь</button>
       <button class="button button--outline" id="download" type="button">Скачать products.js</button>
@@ -49,8 +49,11 @@
         <label>Состояние <input name="condition" maxlength="80"></label>
         <label>Подтверждённая цена <input name="price" maxlength="35" placeholder="Уточнить цену"></label>
       </div>
-      <label>Публикация в канале <input name="post" type="url" required placeholder="https://t.me/shpalastorebrands/123"></label>
+      <label>Публикация в канале <span class="editor-optional">Необязательно</span>
+        <input name="post" type="url" placeholder="https://t.me/shpalastorebrands/123">
+      </label>
       <label>Фото JPG, PNG или WebP <input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="editor-preview" hidden><img alt="Предпросмотр фото вещи"></div>
       <div class="editor-checks">
         <label><input name="collage" type="checkbox"> В коллаж на первом экране</label>
         <label><input name="hidden" type="checkbox"> Скрыть с витрины</label>

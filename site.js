@@ -35,11 +35,12 @@ for (const item of visibleProducts) {
     meta.append(tag);
   }
   card.querySelector(".product-price").textContent = item.price || "Уточнить цену";
-  publication.href = item.post;
+  publication.hidden = !item.post;
+  if (item.post) publication.href = item.post;
   publication.setAttribute("aria-label", `Смотреть публикацию — ${item.name}`);
   const question = `есть ли в наличии «${item.name}»${item.price ? "" : " и сколько стоит эта вещь"}`;
   const message = new URLSearchParams({
-    text: `Здравствуйте! Подскажите, пожалуйста, ${question}? ${item.post}`,
+    text: `Здравствуйте! Подскажите, пожалуйста, ${question}?${item.post ? ` ${item.post}` : ""}`,
   });
   contact.href = `${seller}?${message}`;
   contact.setAttribute("aria-label", `Уточнить наличие — ${item.name}`);
@@ -90,5 +91,16 @@ for (const item of featured) {
   photo.decoding = "async";
   frame.className = "collage-frame";
   frame.append(photo);
-  collage.append(frame);
+  collage.querySelector(".collage-photos").append(frame);
+}
+
+if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+  const scene = collage.querySelector(".collage-scene");
+  collage.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const { left, top, width, height } = collage.getBoundingClientRect();
+    scene.style.setProperty("--turn-x", `${(0.5 - (event.clientY - top) / height) * 12}deg`);
+    scene.style.setProperty("--turn-y", `${((event.clientX - left) / width - 0.5) * 14}deg`);
+  });
+  collage.addEventListener("pointerleave", () => scene.removeAttribute("style"));
 }
