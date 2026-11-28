@@ -1,0 +1,53 @@
+.editor-body { display: block; height: auto; }
+
+.editor h1 { font: 800 clamp(2.6rem, 8vw, 5rem)/.95 var(--display); text-transform: uppercase; }
+.editor-tip, .editor-status { margin-top: 12px; color: var(--muted); }
+.editor-actions { margin-top: 18px; }
+.editor-list { display: grid; gap: 8px; margin: 16px 0; padding: 0; list-style: none; }
+
+.editor-item {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.editor-item-info { overflow-wrap: anywhere; }
+.editor-item-info h2 { font-size: 1rem; line-height: 1.2; }
+.editor-item-info p { color: var(--muted); font-size: .8125rem; }
+.editor-thumb { width: 54px; height: 54px; border-radius: 4px; background: var(--milk); object-fit: contain; }
+.editor-item-actions { grid-column: 1 / -1; }
+.editor-item-actions [data-action="up"], .editor-item-actions [data-action="down"] { width: 44px; font-size: 1rem; }
+
+.editor-dialog { width: min(94vw, 560px); padding: clamp(14px, 4vw, 24px); }
+.editor-form, .editor-pair, .editor-checks { display: grid; gap: 10px; }
+.editor-form h2 { font-size: 1.25rem; }
+.editor-form label { display: grid; gap: 4px; font-size: .875rem; }
+.editor-form input:not([type="checkbox"]), .editor-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #65645b;
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--milk);
+  font: inherit;
+  font-size: 1rem;
+}
+.editor-form input::placeholder { color: var(--muted); }
+.editor-form input[type="file"] { font-size: .875rem; }
+.editor-checks label { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.editor-checks input { width: 17px; height: 17px; accent-color: var(--accent); }
+.editor-error { color: #ffc4aa; }
+.editor-error:empty { display: none; }
+
+@media (min-width: 460px) {
+  .editor-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) {
+  .editor-item { grid-template-columns: 54px minmax(0, 1fr) auto; }
+  .editor-item-actions { grid-column: auto; }
+}

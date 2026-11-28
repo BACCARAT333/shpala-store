@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Редактор подборки — SHPALA STORE</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editor.css">
+  <script src="products.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body class="editor-body">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./">SHPALA STORE</a>
+      <a class="button button--outline button--small" href="./">Открыть витрину</a>
+    </div>
+  </header>
+
+  <main class="shell section editor">
+    <h1>Редактор подборки</h1>
+    <p class="editor-tip">Собери подборку здесь, затем скачай один файл и загрузи его в репозиторий с правом записи.</p>
+    <div class="actions editor-actions">
+      <button class="button button--accent" id="add" type="button">Добавить вещь</button>
+      <button class="button button--outline" id="download" type="button">Скачать products.js</button>
+      <a class="button button--outline" href="https://github.com/BACCARAT333/shpala-store/upload/main" target="_blank" rel="noopener">
+        Загрузить на GitHub <span class="arrow arrow--external" aria-hidden="true"></span>
+      </a>
+    </div>
+    <p class="editor-status" id="status" role="status"></p>
+    <noscript><p>Для редактирования подборки нужно включить JavaScript.</p></noscript>
+    <ul class="editor-list" id="items" role="list"></ul>
+    <button class="button button--outline" id="reset" type="button">Сбросить черновик</button>
+  </main>
+
+  <dialog class="photo-dialog editor-dialog" id="item-dialog" aria-labelledby="item-title">
+    <form id="item-form" class="editor-form">
+      <h2 id="item-title">Вещь</h2>
+      <label>Название <input name="name" required maxlength="100" autofocus></label>
+      <div class="editor-pair">
+        <label>Категория
+          <select name="category" required>
+            <option>Верх</option><option>Низ</option><option>Аксессуары</option><option>Другое</option>
+          </select>
+        </label>
+        <label>Размер <input name="size" maxlength="80"></label>
+        <label>Состояние <input name="condition" maxlength="80"></label>
+        <label>Подтверждённая цена <input name="price" maxlength="35" placeholder="Уточнить цену"></label>
+      </div>
+      <label>Публикация в канале <input name="post" type="url" required placeholder="https://t.me/shpalastorebrands/123"></label>
+      <label>Фото JPG, PNG или WebP <input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="editor-checks">
+        <label><input name="collage" type="checkbox"> В коллаж на первом экране</label>
+        <label><input name="hidden" type="checkbox"> Скрыть с витрины</label>
+      </div>
+      <p class="editor-error" id="item-error" role="alert"></p>
+      <div class="actions">
+        <button class="button button--accent" type="submit">Сохранить вещь</button>
+        <button class="button button--outline" id="cancel" type="button">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="editor-item">
+    <li class="editor-item">
+      <img class="editor-thumb" alt="" loading="lazy">
+      <div class="editor-item-info"><h2></h2><p></p></div>
+      <div class="actions editor-item-actions">
+        <button class="button button--outline button--small" type="button" data-action="up">↑</button>
+        <button class="button button--outline button--small" type="button" data-action="down">↓</button>
+        <button class="button button--outline button--small" type="button" data-action="edit">Изменить</button>
+        <button class="button button--outline button--small" type="button" data-action="remove">Удалить</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

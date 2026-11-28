@@ -1,10 +1,8 @@
-// Карточки идут сверху вниз в порядке этого списка.
-// size и condition можно опустить, если их нет в публикации.
-// price добавляйте только после подтверждения актуальности цены.
-// В коллаж попадают первые три вещи с collage: true.
+const catalogVersion = 1;
 const products = [
   {
     name: "Футболка Levi’s",
+    category: "Верх",
     size: "44, 46, 48",
     condition: "М-1",
     photo: "assets/photos/levis.webp",
@@ -13,6 +11,7 @@ const products = [
   },
   {
     name: "Лонгслив Polo Ralph Lauren",
+    category: "Верх",
     size: "L",
     condition: "М-1",
     photo: "assets/photos/polo.webp",
@@ -22,6 +21,7 @@ const products = [
   },
   {
     name: "Свитшот Lyle & Scott",
+    category: "Верх",
     size: "44–46 (S), может подойти на 48",
     condition: "М-1",
     photo: "assets/photos/lyle-scott.webp",
@@ -29,6 +29,7 @@ const products = [
   },
   {
     name: "Джинсы Y2K Archive",
+    category: "Низ",
     size: "50, 52, 54",
     condition: "М-1",
     photo: "assets/photos/y2k.webp",
@@ -37,11 +38,13 @@ const products = [
   },
   {
     name: "Сумка C.P. Company",
+    category: "Аксессуары",
     photo: "assets/photos/cp-company.webp",
     post: "https://t.me/shpalastorebrands/719",
   },
   {
     name: "Свитшоты Fila",
+    category: "Верх",
     size: "48, 50, 52, 54",
     condition: "М-1",
     photo: "assets/photos/fila.webp",
