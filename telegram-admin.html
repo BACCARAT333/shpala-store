@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>SHPALA STORE · Админка</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="telegram-app.css">
+  <link rel="stylesheet" href="telegram-admin.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="telegram-admin.js" defer></script>
+</head>
+<body class="app-body">
+  <main class="app-shell">
+    <div class="app-brand">
+      <img src="assets/favicon.png" alt="" width="32" height="32">
+      <span class="wordmark">SHPALA STORE</span>
+    </div>
+    <section id="overview">
+      <header class="app-header">
+        <h1>Каталог</h1>
+        <p id="catalog-summary">Загружаю карточки…</p>
+      </header>
+      <div class="app-form admin-toolbar">
+        <button class="button button--accent" type="button" id="new">Добавить вещь</button>
+        <label>Поиск <input id="search" type="search" placeholder="По названию"></label>
+      </div>
+      <ul class="admin-list" id="catalog"></ul>
+    </section>
+    <section id="edit" hidden>
+      <header class="app-header">
+        <button class="button button--outline button--small" type="button" id="back">← К каталогу</button>
+        <h1>Карточка</h1>
+      </header>
+      <div class="admin-photo">
+        <img id="photo" alt="Фото вещи">
+        <button class="button button--outline button--small" type="button" data-admin="photo">Заменить фото</button>
+      </div>
+      <form class="app-form" id="admin-form">
+        <label>Название <input name="name" maxlength="100" required></label>
+        <div class="app-fields">
+          <label>Категория
+            <select name="category"><option>Верх</option><option>Низ</option><option>Аксессуары</option><option>Другое</option></select>
+          </label>
+          <label>Размер <input name="size" maxlength="80"></label>
+          <label>Цена <input name="price" maxlength="35" placeholder="Уточнить"></label>
+          <label>Наличие
+            <select name="availability"><option value="">Уточнить</option><option value="available">В наличии</option><option value="reserved">Бронь</option><option value="sold">Продано</option></select>
+          </label>
+        </div>
+        <label>Состояние <input name="condition" maxlength="80"></label>
+        <label>Пост в канале <input name="post" type="url" maxlength="180"></label>
+        <div class="admin-checks">
+          <label><input type="checkbox" name="hidden"> Скрыть с витрины</label>
+          <label><input type="checkbox" name="collage"> Добавить в коллаж</label>
+        </div>
+        <button class="button button--accent" id="save" type="submit">Сохранить на сайте</button>
+      </form>
+      <div class="actions admin-actions">
+        <button class="button button--outline button--small" data-admin="up" type="button">↑ Выше</button>
+        <button class="button button--outline button--small" data-admin="down" type="button">↓ Ниже</button>
+        <button class="button button--outline button--small" data-admin="ask" type="button">Удалить</button>
+      </div>
+    </section>
+    <p class="app-status" id="notice" role="status"></p>
+  </main>
+  <dialog class="photo-dialog app-preview" id="remove" aria-labelledby="remove-title">
+    <h2 id="remove-title">Удалить вещь с витрины?</h2>
+    <p class="app-status" id="remove-name"></p>
+    <div class="app-preview-actions">
+      <form method="dialog"><button class="button button--outline" autofocus>Оставить</button></form>
+      <button class="button button--accent" type="button" id="delete">Да, удалить</button>
+    </div>
+  </dialog>
+  <template id="entry">
+    <li>
+      <button class="admin-entry" type="button">
+        <img alt="" loading="lazy"><span><strong></strong><small></small></span><span aria-hidden="true">→</span>
+      </button>
+    </li>
+  </template>
+</body>
+</html>
