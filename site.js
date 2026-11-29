@@ -1,9 +1,23 @@
 const seller = "https://t.me/Shpala_Store";
 const catalogue = document.querySelector("#products");
 const template = document.querySelector("#product-template");
-const collage = document.querySelector("#collage");
+const heroGallery = document.querySelector("#hero-gallery");
 const gallery = document.querySelector("#photo-dialog");
-const visibleProducts = products.filter((item) => !item.hidden);
+let catalogueItems = products;
+if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+  const draftKey = "shpala-store:catalog-draft";
+  try {
+    const draft = JSON.parse(localStorage.getItem(draftKey));
+    const version = typeof catalogVersion === "number" ? catalogVersion : 0;
+    if (draft?.version === version && Array.isArray(draft.items)) catalogueItems = draft.items;
+  } catch {
+    // shortcut: show the saved catalogue when browser storage is unavailable.
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === draftKey) location.reload();
+  });
+}
+const visibleProducts = catalogueItems.filter((item) => !item.hidden);
 const availabilityLabels = { available: "В наличии", reserved: "Бронь", sold: "Продано" };
 
 for (const item of visibleProducts) {
@@ -66,15 +80,26 @@ if (categories.length > 1) {
   const tools = document.querySelector("#catalog-tools");
   const filters = tools.querySelector(".filters");
   const count = tools.querySelector(".catalog-count");
+  let filterAnimation;
 
-  function applyFilter(button, category) {
+  function applyFilter(button, category, animate = true) {
     for (const option of filters.children) {
       option.setAttribute("aria-pressed", option === button);
     }
+    let shown = 0;
     for (const card of cards) {
-      card.hidden = category !== "" && card.dataset.category !== category;
+      const visible = category === "" || card.dataset.category === category;
+      card.hidden = !visible;
+      if (visible) shown += 1;
     }
-    count.textContent = `Показано ${cards.filter((card) => !card.hidden).length} из ${cards.length}`;
+    count.textContent = `Показано ${shown} из ${cards.length}`;
+    if (animate && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      filterAnimation?.cancel();
+      filterAnimation = catalogue.animate(
+        [{ opacity: 0.55, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+        { duration: 240, easing: "ease-out" },
+      );
+    }
   }
 
   for (const category of ["", ...categories]) {
@@ -85,7 +110,7 @@ if (categories.length > 1) {
     button.addEventListener("click", () => applyFilter(button, category));
     filters.append(button);
   }
-  applyFilter(filters.firstElementChild, "");
+  applyFilter(filters.firstElementChild, "", false);
   tools.hidden = false;
 }
 
@@ -95,25 +120,18 @@ const featured = [
   ...visibleProducts.filter((item) => item.collage),
   ...visibleProducts.filter((item) => !item.collage),
 ].slice(0, 3);
-collage.dataset.count = featured.length;
+heroGallery.dataset.count = featured.length;
 for (const item of featured) {
   const frame = document.createElement("div");
   const photo = new Image();
   photo.src = item.photo;
   photo.alt = "";
   photo.decoding = "async";
-  frame.className = "collage-frame";
+  frame.className = "hero-image";
+  if (item.photoBackground) {
+    frame.style.backgroundColor = item.photoBackground;
+    frame.classList.add("hero-image--original");
+  }
   frame.append(photo);
-  collage.querySelector(".collage-photos").append(frame);
-}
-
-if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
-  const scene = collage.querySelector(".collage-scene");
-  collage.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") return;
-    const { left, top, width, height } = collage.getBoundingClientRect();
-    scene.style.setProperty("--turn-x", `${(0.5 - (event.clientY - top) / height) * 12}deg`);
-    scene.style.setProperty("--turn-y", `${((event.clientX - left) / width - 0.5) * 14}deg`);
-  });
-  collage.addEventListener("pointerleave", () => scene.removeAttribute("style"));
+  heroGallery.append(frame);
 }
