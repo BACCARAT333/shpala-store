@@ -28,6 +28,44 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant-garamond-cyrillic.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url("assets/fonts/manrope-cyrillic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 :root {
   color-scheme: dark;
   --background: #1a1a19;
@@ -41,25 +79,28 @@
 }
 
 .storefront {
-  --background: #1c211a;
-  --surface: #272d24;
-  --milk: #f7f5ed;
-  --muted: #c0c6b5;
-  --line: #40483c;
-  --accent: #dbe5b9;
-  --display: Geist, system-ui, sans-serif;
+  --background: #22251f;
+  --surface: #2d3028;
+  --milk: #f8f4e9;
+  --muted: #c8c6b6;
+  --line: #4d5042;
+  --accent: #e2d9b5;
+  --display: "Cormorant Garamond", Georgia, serif;
   --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: Manrope, system-ui, sans-serif;
 }
 
 .storefront .wordmark {
-  font: 700 clamp(1.02rem, 3.7vw, 1.32rem)/1.1 var(--display);
-  letter-spacing: -.045em;
+  font-size: clamp(.86rem, 3.3vw, 1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .105em;
 }
 
-.storefront .button { border-radius: 2px; }
-.storefront .button--accent { color: #1c211a; }
-.storefront .button--accent:hover { background: #f1f4d9; }
-.storefront .button--outline { border-color: var(--muted); }
+.storefront .button { border-radius: 999px; }
+.storefront .button--accent { color: #22251f; }
+.storefront .button--accent:hover { background: #f2e9ca; }
+.storefront .button--outline { border-color: color-mix(in srgb, var(--muted) 62%, transparent); }
 .storefront .button--outline:hover { border-color: var(--milk); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -208,11 +249,11 @@ button:disabled { cursor: default; opacity: .52; }
 }
 
 .hero h1 {
-  font: 680 clamp(2.35rem, 11vw, 5.5rem)/.96 var(--display);
-  letter-spacing: -.065em;
+  font: 500 clamp(3.15rem, 14vw, 6rem)/.86 var(--display);
+  letter-spacing: -.042em;
 }
 
-.hero h1 span + span { color: var(--accent); }
+.hero h1 span + span { color: var(--accent); font-style: italic; }
 
 .hero-copy p {
   margin: 15px 0 20px;
@@ -230,10 +271,10 @@ button:disabled { cursor: default; opacity: .52; }
   display: grid;
   grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 4px;
+  gap: 7px;
   min-width: 0;
   height: clamp(218px, 62vw, 400px);
-  background: #383e33;
+  background: transparent;
 }
 
 .hero-gallery[data-count="0"] { display: none; }
@@ -249,7 +290,7 @@ button:disabled { cursor: default; opacity: .52; }
 }
 
 .hero-image:first-child { grid-row: span 2; }
-.hero-image:last-child:not(:first-child):not(.hero-image--original) { background: #dce0cf; }
+.hero-image:last-child:not(:first-child):not(.hero-image--original) { background: #dcdccc; }
 
 .hero-image img {
   width: 100%;
@@ -260,6 +301,7 @@ button:disabled { cursor: default; opacity: .52; }
 }
 
 .hero-image--original img { mix-blend-mode: normal; }
+.hero-image:first-child img { padding: clamp(5px, 1.25vw, 20px); }
 
 .section {
   padding-block: 38px;
@@ -273,10 +315,10 @@ button:disabled { cursor: default; opacity: .52; }
 }
 
 .storefront .section h2 {
-  font-weight: 650;
-  font-size: clamp(2rem, 5.5vw, 4rem);
-  line-height: 1.03;
-  letter-spacing: -.055em;
+  font-weight: 500;
+  font-size: clamp(2.35rem, 6.5vw, 4.9rem);
+  line-height: .97;
+  letter-spacing: -.043em;
   text-transform: none;
 }
 
@@ -284,7 +326,7 @@ button:disabled { cursor: default; opacity: .52; }
 
 .storefront main {
   --ink: #20251e;
-  --paper: #f6f4ed;
+  --paper: #f8f5ed;
   --paper-line: #d6d6ca;
   background: var(--paper);
 }
@@ -472,7 +514,11 @@ button:disabled { cursor: default; opacity: .52; }
 }
 
 .about-copy { max-width: 61ch; color: var(--muted); }
-.about-copy .about-lead { margin-bottom: 14px; color: var(--milk); font-size: clamp(1.125rem, 3vw, 1.5rem); line-height: 1.43; }
+.about-copy .about-lead {
+  margin-bottom: 16px;
+  color: var(--milk);
+  font: 500 clamp(1.42rem, 3vw, 2rem)/1.13 var(--display);
+}
 
 .order-steps {
   display: grid;
@@ -545,15 +591,15 @@ button:disabled { cursor: default; opacity: .52; }
   .header-inner { min-height: 73px; }
 
   .hero-inner {
-    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
     gap: clamp(25px, 4vw, 64px);
     padding-block: clamp(36px, 5.2vw, 75px);
   }
 
-  .hero h1 { font-size: clamp(4rem, 8.6vw, 8rem); line-height: .89; }
+  .hero h1 { font-size: clamp(4.3rem, 9.4vw, 9.4rem); line-height: .81; }
   .hero h1 span { display: block; }
   .hero-copy p { margin-block: 23px 24px; }
-  .hero-gallery { height: clamp(330px, 39vw, 545px); }
+  .hero-gallery { height: clamp(338px, 40vw, 590px); }
 
   .section-heading { margin-bottom: 26px; }
   .selection .text-link { align-self: end; }
@@ -568,8 +614,10 @@ button:disabled { cursor: default; opacity: .52; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: storefront-enter .55s var(--motion-ease) both; }
-  .hero-gallery { animation: storefront-enter .7s var(--motion-ease) .08s both; }
+  .hero-copy { animation: storefront-enter .64s var(--motion-ease) both; }
+  .hero-image { animation: storefront-enter .72s var(--motion-ease) .08s both; }
+  .hero-image:nth-child(2) { animation-delay: .16s; }
+  .hero-image:nth-child(3) { animation-delay: .22s; }
   .storefront .photo-dialog[open] { animation: storefront-enter .28s var(--motion-ease) both; }
   .storefront .photo-dialog[open]::backdrop { animation: storefront-fade .22s ease-out; }
   .storefront .button, .storefront .text-link, .storefront .main-nav a, .filter, .photo-zoom {

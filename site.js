@@ -96,7 +96,7 @@ if (categories.length > 1) {
     if (animate && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       filterAnimation?.cancel();
       filterAnimation = catalogue.animate(
-        [{ opacity: 0.55, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+        [{ opacity: 0.76, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],
         { duration: 240, easing: "ease-out" },
       );
     }
@@ -121,12 +121,13 @@ const featured = [
   ...visibleProducts.filter((item) => !item.collage),
 ].slice(0, 3);
 heroGallery.dataset.count = featured.length;
-for (const item of featured) {
+for (const [index, item] of featured.entries()) {
   const frame = document.createElement("div");
   const photo = new Image();
   photo.src = item.photo;
   photo.alt = "";
   photo.decoding = "async";
+  if (index === 0) photo.fetchPriority = "high";
   frame.className = "hero-image";
   if (item.photoBackground) {
     frame.style.backgroundColor = item.photoBackground;
@@ -134,4 +135,18 @@ for (const item of featured) {
   }
   frame.append(photo);
   heroGallery.append(frame);
+}
+
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      reveal.unobserve(entry.target);
+      entry.target.animate(
+        [{ opacity: 0.65, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+        { duration: 500, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      );
+    }
+  }, { threshold: 0.2 });
+  document.querySelectorAll(".section-heading, .about-copy, .order-steps").forEach((section) => reveal.observe(section));
 }
