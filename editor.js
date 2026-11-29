@@ -1,5 +1,5 @@
 const draftKey = "shpala-store:catalog-draft";
-const sourceVersion = typeof catalogVersion === "number" ? catalogVersion : 0;
+let sourceVersion = typeof catalogVersion === "number" ? catalogVersion : 0;
 const list = document.querySelector("#items");
 const status = document.querySelector("#status");
 const dialog = document.querySelector("#item-dialog");
@@ -8,9 +8,11 @@ const error = document.querySelector("#item-error");
 const save = form.querySelector("[type=submit]");
 const cancel = document.querySelector("#cancel");
 const add = document.querySelector("#add");
+const refresh = document.querySelector("#refresh");
 const preview = dialog.querySelector(".editor-preview");
 const fields = ["name", "category", "size", "condition", "price", "post", "availability"];
-let items = products.slice();
+let published = products;
+let items = published.slice();
 let editing = -1;
 let previewUrl;
 
@@ -28,6 +30,7 @@ function render(focusIndex) {
     row.querySelector("img").src = item.photo;
     row.querySelector("h2").textContent = item.name;
     row.querySelector("p").textContent = [
+      item.botKey ? "Из Telegram" : "",
       item.category || "Другое",
       item.size,
       item.hidden ? "Скрыто" : item.collage ? "В коллаже" : "",
@@ -174,11 +177,58 @@ dialog.addEventListener("close", () => {
 
 document.querySelector("#reset").addEventListener("click", () => {
   if (!confirm("Сбросить правки в браузере и открыть опубликованную подборку?")) return;
-  items = products.slice();
+  items = published.slice();
   keepDraft();
 });
 
-document.querySelector("#download").addEventListener("click", () => {
+async function fetchPublished() {
+  const response = await fetch(`products.js?catalog=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) throw new Error("Каталог сейчас недоступен.");
+  const match = (await response.text()).match(/^\s*const catalogVersion = (\d+);\s*const products = ([\s\S]+);\s*$/);
+  if (!match) throw new Error("Не удалось прочитать каталог.");
+  const latest = JSON.parse(match[2]);
+  if (!Array.isArray(latest) || latest.some((item) => typeof item?.name !== "string" || typeof item?.photo !== "string")) {
+    throw new Error("Не удалось прочитать карточки.");
+  }
+  return { version: Number(match[1]), items: latest };
+}
+
+async function refreshPublished(manual = false) {
+  refresh.disabled = true;
+  try {
+    const latest = await fetchPublished();
+    if (dialog.open) return;
+    if (latest.version !== sourceVersion) {
+      if (JSON.stringify(items) !== JSON.stringify(published) &&
+          (!manual || !confirm("На сайте есть новые данные. Заменить несохранённый черновик опубликованной подборкой?"))) {
+        status.textContent = "На сайте есть новые карточки. Чтобы загрузить их, нажми «Обновить с сайта».";
+        return;
+      }
+      sourceVersion = latest.version;
+      published = latest.items;
+      items = published.slice();
+      render();
+    }
+    if (manual) status.textContent = "Показана актуальная подборка с сайта.";
+  } catch {
+    if (manual) status.textContent = "Не удалось обновить каталог. Попробуй ещё раз.";
+  } finally {
+    refresh.disabled = false;
+  }
+}
+
+document.querySelector("#download").addEventListener("click", async () => {
+  if (!refresh.hidden) {
+    try {
+      if ((await fetchPublished()).version !== sourceVersion) {
+        status.textContent = "На сайте появился более свежий каталог. Обнови список перед выгрузкой, чтобы сохранить новые карточки.";
+        return;
+      }
+    } catch {
+      status.textContent = "Не удалось сверить каталог с сайтом. Попробуй ещё раз.";
+      return;
+    }
+  }
   const code = `const catalogVersion = ${Date.now()};\nconst products = ${JSON.stringify(items, null, 2)};\n`;
   const file = new Blob([code], { type: "text/javascript;charset=utf-8" });
   if (file.size > 4 * 1024 * 1024) {
@@ -194,3 +244,8 @@ document.querySelector("#download").addEventListener("click", () => {
 });
 
 render();
+if (location.protocol === "https:" || location.protocol === "http:") {
+  refresh.hidden = false;
+  refresh.addEventListener("click", () => refreshPublished(true));
+  refreshPublished();
+}
